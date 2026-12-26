@@ -21,19 +21,21 @@ jobs:
           submodules: recursive
 
       - name: Install build dependencies
-        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build make xz-utils git curl jq
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build make xz-utils git
 
       - name: Download GCC RISC-V 14.3.0 toolchain
         working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          URL=$(curl -sL "https://github.com" | jq -r '.[].assets[] | select(.name | test("gcc-riscv-14\\.3\\.0-linux-x86_64\\.tar\\.xz")) | .browser_download_url' | head -n 1)
-          echo "Downloading: $URL"
-          curl -fL -o gcc-riscv-14.3.0-linux-x86_64.tar.xz "$URL"
+          gh release download --repo bouffalolab/toolchain_gcc_t-head_linux --pattern "gcc-riscv-14.3.0-linux-x86_64.tar.xz"
           tar -xf gcc-riscv-14.3.0-linux-x86_64.tar.xz
 
       - name: Clone Bouffalo SDK
         working-directory: ${{ runner.temp }}
-        run: git clone --depth 1 --recurse-submodules https://github.com
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh repo clone bouffalolab/bouffalo_sdk -- --depth 1 --recurse-submodules
 
       - name: Build nano20k_v3923 firmware
         env:
