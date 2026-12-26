@@ -45,9 +45,9 @@ jobs:
           chmod +x buildall.sh
           ./buildall.sh nano20k_v3923
 
-      - name: Upload firmware
-        uses: actions/upload-artifact@v4
-        with:
-          name: fpga_companion_nano20k_v3923.bin
-          path: src/bl616/buildall/fpga_companion_nano20k_v3923.bin
-          if-no-files-found: error
+       - name: Upload firmware
+              uses: actions/upload-artifact@v4
+              with:
+                name: nano20k_v3923_full_build
+                path: src/bl616/buildall/*
+                if-no-files-found: error
