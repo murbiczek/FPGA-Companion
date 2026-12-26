@@ -21,16 +21,14 @@ jobs:
           submodules: recursive
 
       - name: Install build dependencies
-        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build make xz-utils git curl jq
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build make xz-utils git
 
       - name: Download GCC RISC-V 14.3.0 toolchain
         working-directory: ${{ runner.temp }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=$(gh api repos/bouffalolab/toolchain_gcc_t-head_linux/releases --jq '[.[] | select(.assets[].name == "gcc-riscv-14.3.0-linux-x86_64.tar.xz")][0].tag_name')
-          echo "Found release tag: $TAG"
-          gh release download "$TAG" --repo bouffalolab/toolchain_gcc_t-head_linux --pattern "gcc-riscv-14.3.0-linux-x86_64.tar.xz"
+          gh release download --repo bouffalolab/toolchain --pattern "gcc-riscv-14.3.0-linux-x86_64.tar.xz"
           tar -xf gcc-riscv-14.3.0-linux-x86_64.tar.xz
 
       - name: Clone Bouffalo SDK
