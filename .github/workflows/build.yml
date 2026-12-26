@@ -26,11 +26,9 @@ jobs:
       - name: Download GCC RISC-V 14.3.0 toolchain
         working-directory: ${{ runner.temp }}
         run: |
-          URL=$(curl -s https://github.com | jq -r '.[].assets[] | select(.name | test("gcc-riscv-14\\.3\\.0-linux-x86_64\\.tar\\.xz")) | .browser_download_url' | head -n 1)
-          if [ -z "$URL" ]; then
-            URL="https://github.com"
-          fi
-          curl -L -o gcc-riscv-14.3.0-linux-x86_64.tar.xz "$URL"
+          URL=$(curl -sL "https://github.com" | jq -r '.[].assets[] | select(.name | test("gcc-riscv-14\\.3\\.0-linux-x86_64\\.tar\\.xz")) | .browser_download_url' | head -n 1)
+          echo "Downloading: $URL"
+          curl -fL -o gcc-riscv-14.3.0-linux-x86_64.tar.xz "$URL"
           tar -xf gcc-riscv-14.3.0-linux-x86_64.tar.xz
 
       - name: Clone Bouffalo SDK
