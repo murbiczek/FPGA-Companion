@@ -513,6 +513,7 @@ void mouse_parse(const hid_report_t *report, __attribute__((unused)) struct hid_
 }
 
 void hid_joystick_push(uint8_t index, uint8_t joy, uint8_t ax, uint8_t ay, uint8_t btn_extra) {
+  if (joy & 0x80) { joy = (joy & ~0x80) | 0x10; } // For USB-Joy 2.0 Fire Button work
   usb_debugf("JOY%d: D %02x X %02x Y %02x EB %02x", index, joy, ax, ay, btn_extra);
 
   // check if there's a gamepad menu button enabled in the config
