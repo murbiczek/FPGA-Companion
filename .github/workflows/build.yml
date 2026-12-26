@@ -21,13 +21,16 @@ jobs:
           submodules: recursive
 
       - name: Install build dependencies
-        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build make xz-utils git
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build make xz-utils git curl jq
 
       - name: Download GCC RISC-V 14.3.0 toolchain
         working-directory: ${{ runner.temp }}
         run: |
-          wget -q https://github.com || \
-          wget -q https://gitee.com
+          URL=$(curl -s https://github.com | jq -r '.[].assets[] | select(.name | test("gcc-riscv-14\\.3\\.0-linux-x86_64\\.tar\\.xz")) | .browser_download_url' | head -n 1)
+          if [ -z "$URL" ]; then
+            URL="https://github.com"
+          fi
+          curl -L -o gcc-riscv-14.3.0-linux-x86_64.tar.xz "$URL"
           tar -xf gcc-riscv-14.3.0-linux-x86_64.tar.xz
 
       - name: Clone Bouffalo SDK
